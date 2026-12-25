@@ -309,6 +309,10 @@ dialog[open]{animation:grow .18s ease}
 @media(min-width:541px) and (max-width:820px) and (orientation:portrait){
  #ending{padding-top:calc(var(--padtop) + var(--ui) + 10px)}
 }
+.memory p,#ending .letter,#ending .ps{white-space:pre-line}
+#ending .letter{font-size:clamp(1rem,min(4.3vw,2.28vh),1.35rem);line-height:1.24;margin-top:.45em;padding-top:.5em}
+#ending .ps{line-height:1.2;margin-top:.45em}
+#ending .note{max-height:calc(100% - var(--padbottom));overflow-y:auto}
 </style>
 </head>
 <body>
@@ -428,11 +432,11 @@ function twoFish(){return fish()+icon('gleam','spark')+fish(true);}
 
 // All the puzzles run locally. A save only contains the five earned stars.
 const memories=[
- {key:'play',name:'The Tempest',pos:[50,26],goal:'The storm scrambled the stage! Pick two tiles to swap them and put the picture back together.',note:"October 16th, The First Date! Two Pisces saw a play about a shipwreck. And jammed Journey at a Piano bar! 🎹🎶"},
- {key:'zoo',name:'Zoo Lights',pos:[18.5,51.5],goal:'Find the four pairs of animals hiding under the lights.',note:'I tried to fit all of Zoo Lights into this little town. I think my favorite part was just walking around with you.'},
- {key:'avs',name:'Avalanche',pos:[81,52],goal:'Slide the puck into the red net. It keeps going until it hits a block, the boards, or the goal.',note:"It was cold but...good thing we had a heater 🔥"},
- {key:'nuggets',name:'Nuggets',pos:[29.5,83],goal:'Pick three jerseys that add up to 15, the number Jokić wears. Tap again to take one off.',note:"That's right you little bitch! 🫣"},
- {key:'broncos',name:'Broncos',pos:[69.5,83],goal:'Run through every open square once and finish at the goalposts. Move one square at a time.',note:"Is there alcohol in that drink? 'Steve Atwater - Nah she good'"}
+ {key:'play',name:'The Tempest',pos:[50,26],goal:'The storm scrambled the stage! Pick two tiles to swap them and put the picture back together.',note:"October 16th, The First Date...finally! 😂\nIt was the start of something beautiful... Two fish saw a play about a shipwreck, then they Journey'd to a piano bar. Kristen rated it 5 out of 5 pies."},
+ {key:'zoo',name:'Zoo Lights',pos:[18.5,51.5],goal:'Find the four pairs of animals hiding under the lights.',note:"It was adult night but, the Merry-Go-Round brought out their inner child. Needless to say it was a whirlwind affair 😍"},
+ {key:'avs',name:'Avalanche',pos:[81,52],goal:'Slide the puck into the red net. It keeps going until it hits a block, the boards, or the goal.',note:"It was a little cold but, good thing Kristen was there to keep things hot 😏\nThey even got to stand on the ice!"},
+ {key:'nuggets',name:'Nuggets',pos:[29.5,83],goal:'Pick three jerseys that add up to 15, the number Jokić wears. Tap again to take one off.',note:"\"That's right you Little Bitch!\" - Anonymous 🤐"},
+ {key:'broncos',name:'Broncos',pos:[69.5,83],goal:'Run through every open square once and finish at the goalposts. Move one square at a time.',note:"What a game! Oh and excuse me, is that alcohol in your drink? Steve Atwater - \"Nah, she good!\" 🫣"}
 ];
 const slideDirs=[[0,-1],[1,0],[0,1],[-1,0]], directions=['up','right','down','left'];
 const blocks=[0,5,11,19,22],net=2;
@@ -657,15 +661,18 @@ function won(s){
  s.tip('Star found!');
  s.delay(()=>showMemory(s.i,true),720);
 }
-const christmasNote = "Kristen, I'm so happy we ended 2026 together. I've really enjoyed the time we've spent and, I look forward to making more amazing memories together. Merry Christmas 😘 - Kavian";
+const christmasNote = `"A Christmas Note from Kavian"
+Kristen, I'm so happy we're ending 2026 together! We've had so much fun and our time together over the last few months is something I'll never forget ♥️
+You've shown me so many wonderful things and I'm looking forward to making many more amazing memories together with you and Leroy.
+I wish you a very Merry Christmas 😘`;
+const christmasSignature = `Yours always,
+Kavian`;
 function finalNote(){
  dismiss();show('ending');
  $('ending').innerHTML='<div class="note"><div class="paper"><div class="banner">'+twoFish()+'</div><h2 class="ticket-text">'+icon('gleam')+'ADMIT TWO'+icon('gleam')+'</h2><p class="letter"></p><p class="ps"></p></div><div class="tools">'+button('Town map','town')+button('Play again','new')+'</div></div>';
- const greeting=christmasNote.lastIndexOf(' Merry Christmas');
- const signature=christmasNote.lastIndexOf(' - ');
  const note=$('ending');
- note.querySelector('.letter').append(christmasNote.slice(0,greeting),document.createElement('br'),christmasNote.slice(greeting+1,signature));
- note.querySelector('.ps').textContent=christmasNote.slice(signature+1);
+ note.querySelector('.letter').textContent=christmasNote;
+ note.querySelector('.ps').textContent=christmasSignature;
  $('ending').querySelector('[data-do="town"]').onclick=()=>goToTown(true);
  $('ending').querySelector('[data-do="new"]').onclick=()=>modal(closeButton()+'<div class="banner">'+twoFish()+'</div><h2 id="modal-title">Play again?</h2><p>This clears your five stars. You can also replay one puzzle from the town map and keep your note.</p><div class="tools">'+button('Keep stars','close')+button('Start over','restart','go')+'</div>','info','.tools button');
  focusOn($('ending').querySelector('[data-do="town"]'));
